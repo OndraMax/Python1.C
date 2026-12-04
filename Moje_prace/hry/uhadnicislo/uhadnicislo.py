@@ -27,4 +27,4 @@ while True: # nekonečná smyčka
     if znovu != "ano":
         break # použiju break a ukončím while True a hra skončí
 
-print("Dohrál jsi hru.")
+print("Dohrál jsi hru - konec hry.")
