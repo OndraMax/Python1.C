@@ -1,21 +1,21 @@
-# Matematika na čas
+﻿# Matematika na čas
 
 # Popis a cíl projektu
 
-Procvičit generování náhodných hodnot, práci s podmínkami, měření času v Pythonu a ošetření uživatelských vstupů.
+Procvičit generování náhodných hodnot, práci s podmínkami, volbu obtížnosti, měření času v Pythonu a ošetření uživatelských vstupů.
 
 # O co jde?
 
-Program vygeneruje 5 náhodných matematických příkladů (sčítání, odčítání a násobení čísel od 1 do 15) a měří čas, za který je uživatel vyřeší. Po každé odpovědi program vyhodnotí její správnost. Pokud uživatel místo čísla zadá text nebo prázdný vstup, program nespadne a započítá odpověď jako chybu. Na konci se vypíše celkové skóre a dosažený čas.
+Uživatel si na začátku zvolí obtížnost `1` (Lehká: čísla 1–10, jen `+` a `-`), `2` (Střední: čísla 1–15, `+`, `-`, `*`) nebo `3` (Těžká: čísla 10–30, `+`, `-`, `*`). Pokud zadá jinou hodnotu, program použije výchozí střední obtížnost. Poté vygeneruje 5 náhodných příkladů a změří čas, za který je uživatel vyřeší. Po každé odpovědi vyhodnotí její správnost a při zadání textu nebo prázdného vstupu nespadne, ale započítá chybu. Na konci vypíše celkové skóre a čas.
 
 # Technická část
 
-Soubor `matematika_na_cas.py` využívá moduly `random` a `time`. Funkce `time.time()` měří uplynulý čas od spuštění hry do posledního příkladu. Cyklus `for` opakuje hru pětkrát, `random.randint` losuje čísla a `random.choice` vybírá matematickou operaci. Podmínky `if/elif/else` počítají správný výsledek a blok `try/except` zachytává chybu `ValueError` při neplatném zadání od uživatele.
+Soubor `matematika_na_cas.py` používá moduly `random` a `time`. Podmínky `if/elif/else` na začátku nastavují hranice `min_cislo` a `max_cislo` a seznam `operace_moznosti` podle volby `1`, `2` nebo `3` (při jiném zadání se nastaví výchozí střední obtížnost). Funkce `time.time()` měří uplynulý čas, cyklus `for` opakuje pět příkladů, `random.randint` losuje čísla v daném rozsahu a `random.choice` vybírá operaci. Blok `try/except` zachytává `ValueError` při neplatném vstupu uživatele.
 
 # Kontrola funkčnosti
 
-Spustit program a postupně otestovat správnou odpověď, špatný číselný výsledek a neplatný vstup (např. text nebo stisknutí klávesy Enter). Ověřit, že program při zadání textu nespadne, správně spočítá body z 5 příkladů a na konci vypíše reálný čas v sekundách zaokrouhlený na dvě desetinná místa.
+Spustit program a vyzkoušet volby `1`, `2` a `3` (ověřit rozsahy čísel a povolené operace), dále zadat jiný znak a ověřit, že se spustí výchozí střední obtížnost. U příkladů otestovat správnou odpověď, špatné číslo i text nebo Enter (program nespadne a započítá chybu), na konci zkontrolovat skóre a čas na dvě desetinná místa.
 
 # Evidence dokumentace
 
-Dokumentace vytvořena 7. 12. 2026 k novému programu.
+Dokumentace upravena 10. 12. 2026 po přidání volby obtížnosti (1, 2, 3) a výchozí střední úrovně.
